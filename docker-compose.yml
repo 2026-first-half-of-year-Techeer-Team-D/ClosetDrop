@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: closetdrop-postgres
+    environment:
+      POSTGRES_DB: closetdrop
+      POSTGRES_USER: closetdrop
+      POSTGRES_PASSWORD: closetdrop
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: closetdrop-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 128mb --maxmemory-policy allkeys-lru
+
+volumes:
+  postgres_data:
