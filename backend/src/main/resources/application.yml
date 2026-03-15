@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: closetdrop
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/closetdrop
+    username: ${DB_USERNAME:closetdrop}
+    password: ${DB_PASSWORD:closetdrop}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  security:
+    jwt:
+      secret: ${JWT_SECRET:closetdrop-default-secret-key-for-development-only}
+      expiration: 3600000
+      refresh-expiration: 604800000
+
+server:
+  port: 8000
